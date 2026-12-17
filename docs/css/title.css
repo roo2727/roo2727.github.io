@@ -250,6 +250,8 @@
   object-position: right bottom;
 }
 
+.illustration__preview .illustration__media { object-fit: cover; }
+
 .illustration__layer.motion-float .illustration__media {
   animation: float 9s ease-in-out infinite alternate;
 }

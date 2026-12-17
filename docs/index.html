@@ -13,7 +13,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 
   <link rel="stylesheet" href="css/base.css">
-  <link rel="stylesheet" href="css/title.css">
+  <link rel="stylesheet" href="css/title.css?v=background-1">
   <link rel="stylesheet" href="css/title-cinematic.css">
   <link rel="stylesheet" href="css/account.css">
 
@@ -25,6 +25,12 @@
 
   <!-- ===== 타이틀 배경: js/config/illustration.js 에서 리소스 지정 ===== -->
   <div class="illustration" id="illustration" aria-hidden="true">
+    <div class="illustration__layer illustration__preview" data-variant="day">
+      <img class="illustration__media" src="assets/illustration/preview-day.jpg" alt="">
+    </div>
+    <div class="illustration__layer illustration__preview" data-variant="night">
+      <img class="illustration__media" src="assets/illustration/preview-night.jpg" alt="">
+    </div>
     <img class="illustration__media illustration__light illustration__light--day" src="assets/illustration/light-day.svg" alt="">
     <img class="illustration__media illustration__light illustration__light--night" src="assets/illustration/light-night.svg" alt="">
     <div class="day-leaves">
@@ -250,8 +256,8 @@
   <script src="js/core/theme.js"></script>
   <script src="js/core/transition.js"></script>
   <script src="js/core/controls.js"></script>
-  <script src="js/config/illustration.js"></script>
-  <script src="js/title/illustration.js"></script>
+  <script src="js/config/illustration.js?v=background-1"></script>
+  <script src="js/title/illustration.js?v=background-1"></script>
   <script src="js/title/account.js"></script>
   <script src="js/title/account-dialog.js"></script>
   <script src="js/title/title.js"></script>

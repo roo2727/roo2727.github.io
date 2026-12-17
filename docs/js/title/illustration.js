@@ -1,7 +1,7 @@
 /**
  * LIFE — illustration.js
  * js/config/illustration.js 의 설정을 읽어 우측 일러스트 레이어를 만든다.
- * 낮/밤 레이어를 모두 만들어 두고, CSS(data-theme)로 교차 페이드한다.
+ * HTML의 미리보기를 먼저 표시하고, 현재 테마의 원본부터 불러온다.
  */
 (function (global, doc) {
   'use strict';
@@ -12,7 +12,6 @@
     var el;
     if (conf.type === 'video') {
       el = doc.createElement('video');
-      el.src = conf.src;
       el.muted = true;
       el.loop = true;
       el.playsInline = true;
@@ -21,7 +20,6 @@
       if (conf.poster) el.poster = conf.poster;
     } else {
       el = doc.createElement('img');
-      el.src = conf.src;
       el.alt = '';
       el.decoding = 'async';
     }
@@ -34,7 +32,7 @@
   function mount(container) {
     var config = (LIFE.config && LIFE.config.illustration) || {};
     var reduceMotion = global.matchMedia('(prefers-reduced-motion: reduce)');
-    var videos = [];
+    var layers = [];
 
     LIFE.theme.THEMES.forEach(function (variant) {
       var conf = config[variant];
@@ -47,25 +45,31 @@
       var media = buildMedia(conf);
       layer.appendChild(media);
       container.appendChild(layer);
-      if (media.tagName === 'VIDEO') videos.push({ el: media, variant: variant });
+      layers.push({ el: media, variant: variant, src: conf.src });
     });
 
     // 영상은 현재 테마의 것만 재생하고, 모션 감소 시에는 정지
-    function syncVideos() {
+    function syncTheme() {
       var theme = LIFE.theme.get();
-      videos.forEach(function (v) {
-        if (v.variant === theme && !reduceMotion.matches) {
-          var p = v.el.play();
+      layers.forEach(function (item) {
+        var current = item.variant === theme;
+        if (current && !item.el.hasAttribute('src')) {
+          if (item.el.tagName === 'IMG') item.el.fetchPriority = 'high';
+          item.el.src = item.src;
+        }
+        if (item.el.tagName !== 'VIDEO') return;
+        if (current && !reduceMotion.matches) {
+          var p = item.el.play();
           if (p && p.catch) p.catch(function () { /* 자동 재생 차단 시 무시 */ });
         } else {
-          v.el.pause();
+          item.el.pause();
         }
       });
     }
 
-    doc.addEventListener('life:themechange', syncVideos);
-    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncVideos);
-    syncVideos();
+    doc.addEventListener('life:themechange', syncTheme);
+    if (reduceMotion.addEventListener) reduceMotion.addEventListener('change', syncTheme);
+    syncTheme();
   }
 
   LIFE.illustration = { mount: mount };
