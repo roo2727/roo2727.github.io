@@ -14,7 +14,7 @@
 
   var logo = doc.getElementById('logo');
   var startBtn = doc.getElementById('start-btn');
-  var lobbyUrl = startBtn.dataset.exploreUrl || '/pages/lobby.html';
+  var hostedExploreUrl = startBtn.dataset.exploreUrl;
   var rippleSvg = doc.querySelector('.svg-defs');
 
   /* ---------- 초기 문구 적용 ---------- */
@@ -58,7 +58,7 @@
 
   startBtn.addEventListener('click', function () {
     if (starting) return; // 중복 클릭 방지
-    if (!startBtn.dataset.exploreUrl && LIFE.accountDialog && doc.querySelector('.account-links')) {
+    if (!hostedExploreUrl && LIFE.accountDialog && doc.querySelector('.account-links')) {
       LIFE.accountDialog.open('/login?status=required&next=explore', startBtn);
       return;
     }
@@ -66,11 +66,32 @@
     startBtn.setAttribute('aria-disabled', 'true');
     startBtn.classList.add('is-charging');
 
+    if (hostedExploreUrl) {
+      // The browser can keep this screen visible while the public service starts.
+      var label = startBtn.querySelector('.menu-btn__label');
+      var fade = doc.querySelector('.screen-fade');
+      if (fade) fade.hidden = true;
+      label.dataset.i18n = 'title.connecting';
+      LIFE.i18n.translate(startBtn);
+      startBtn.setAttribute('aria-busy', 'true');
+      global.location.assign(hostedExploreUrl);
+      global.setTimeout(function () {
+        starting = false;
+        startBtn.removeAttribute('aria-busy');
+        startBtn.removeAttribute('aria-disabled');
+        startBtn.classList.remove('is-charging');
+        if (fade) fade.hidden = false;
+        label.dataset.i18n = 'title.start';
+        LIFE.i18n.translate(startBtn);
+      }, 60000);
+      return;
+    }
+
     var quick = reduceMotion.matches;
     global.setTimeout(function () {
       startBtn.classList.add('is-charged');
       global.setTimeout(function () {
-        LIFE.transition.go(lobbyUrl);
+        LIFE.transition.go('/pages/lobby.html');
       }, quick ? 0 : FLASH_MS);
     }, quick ? 0 : CHARGE_MS);
   });

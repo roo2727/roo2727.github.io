@@ -5,6 +5,7 @@
     ko: {
       'meta.title': 'LIFE — 포트폴리오',
       'title.start': '자기소개 시작',
+      'title.connecting': '연결 중…',
       'title.menu': '타이틀 메뉴',
       'settings.language': '언어',
       'settings.languageGroup': '언어 선택',
@@ -25,6 +26,7 @@
     en: {
       'meta.title': 'LIFE — Portfolio',
       'title.start': 'ABOUT ME',
+      'title.connecting': 'Connecting…',
       'title.menu': 'Title menu',
       'settings.language': 'Language',
       'settings.languageGroup': 'Language',
