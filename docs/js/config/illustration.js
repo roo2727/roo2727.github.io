@@ -26,14 +26,14 @@
   LIFE.config.illustration = {
     day: {
       type: 'image',
-      src: 'assets/illustration/day.png',
+      src: 'assets/illustration/day.jpg',
       poster: '',
       motion: 'none',
       fit: 'cover'
     },
     night: {
       type: 'image',
-      src: 'assets/illustration/night.png',
+      src: 'assets/illustration/night.jpg',
       poster: '',
       motion: 'none',
       fit: 'cover'

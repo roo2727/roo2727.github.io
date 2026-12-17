@@ -297,7 +297,7 @@ a {
   background: var(--c-fade);
   opacity: 0;
   pointer-events: none;
-  transition: opacity 0.9s var(--ease-soft);
+  transition: opacity 0.3s var(--ease-soft);
 }
 
 .is-entering .screen-fade {

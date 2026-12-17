@@ -12,7 +12,7 @@
   var leaving = false;
 
   function fadeMs() {
-    return reduceMotion.matches ? 150 : 900;
+    return reduceMotion.matches ? 150 : 300;
   }
 
   function enter() {
