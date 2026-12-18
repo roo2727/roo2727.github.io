@@ -243,6 +243,17 @@
   opacity: 1;
 }
 
+.illustration__full .illustration__media {
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.illustration__full.is-decoded .illustration__media { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .illustration__full .illustration__media { transition: none; }
+}
+
 .illustration__media {
   width: 100%;
   height: 100%;

@@ -43,9 +43,10 @@
       layer.setAttribute('data-variant', variant);
 
       var media = buildMedia(conf);
+      if (media.tagName === 'IMG') layer.classList.add('illustration__full');
       layer.appendChild(media);
       container.appendChild(layer);
-      layers.push({ el: media, variant: variant, src: conf.src });
+      layers.push({ el: media, layer: layer, variant: variant, src: conf.src });
     });
 
     // 영상은 현재 테마의 것만 재생하고, 모션 감소 시에는 정지
@@ -54,8 +55,17 @@
       layers.forEach(function (item) {
         var current = item.variant === theme;
         if (current && !item.el.hasAttribute('src')) {
-          if (item.el.tagName === 'IMG') item.el.fetchPriority = 'high';
-          item.el.src = item.src;
+          if (item.el.tagName === 'IMG') {
+            var reveal = function () {
+              if (item.el.naturalWidth) item.layer.classList.add('is-decoded');
+            };
+            item.el.fetchPriority = 'high';
+            if (!item.el.decode) item.el.addEventListener('load', reveal, { once: true });
+            item.el.src = item.src;
+            if (item.el.decode) item.el.decode().then(reveal, reveal);
+          } else {
+            item.el.src = item.src;
+          }
         }
         if (item.el.tagName !== 'VIDEO') return;
         if (current && !reduceMotion.matches) {

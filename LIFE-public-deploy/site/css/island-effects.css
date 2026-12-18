@@ -1,0 +1,158 @@
+.island__effect {
+  --fx-light: #bff8ff;
+  --fx-warm: #ffd694;
+  --fx-leaf: #c8f4a7;
+  position: absolute;
+  inset: 0;
+  opacity: .78;
+  pointer-events: none;
+  transition: opacity .28s;
+}
+
+:root[data-theme='day'] .island__effect {
+  --fx-light: #1c7b89;
+  --fx-warm: #cd822c;
+  --fx-leaf: #4b842c;
+  opacity: .68;
+}
+
+.island.is-selected .island__effect,
+:root .region-preview__effects .island__effect,
+.island__hit:is(:hover, :focus-visible) ~ .island__body .island__effect { opacity: 1; }
+
+.island.is-selected .island__ring::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 2px solid var(--c-accent);
+  border-radius: inherit;
+  opacity: .64;
+  animation: island-ring 2.6s ease-out infinite;
+}
+
+.island__effect::before,
+.island__effect::after {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* 자기소개 — 집 창문이 따뜻하게 밝아졌다 어두워진다 */
+.island__effect[data-kind='intro']::before {
+  content: '';
+  inset: 0;
+  background:
+    radial-gradient(ellipse 14% 12% at 42.3% 42.8%, var(--fx-warm), transparent 80%),
+    radial-gradient(ellipse 14% 12% at 57.7% 42.8%, var(--fx-warm), transparent 80%);
+  animation: island-window 2.4s ease-in-out infinite alternate;
+}
+
+:root[data-theme='day'] .island__effect[data-kind='intro']::before { --fx-warm: #ffdb86; }
+
+/* 학교 — 시계판을 중심으로 잔잔하게 번지는 원 */
+.island__effect[data-kind='school']::before,
+.island__effect[data-kind='school']::after {
+  content: '';
+  left: 50%;
+  top: 26.9%;
+  width: 19%;
+  aspect-ratio: 1;
+  border: 1.5px solid var(--fx-light);
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: island-clock 3.2s ease-out -.45s infinite;
+}
+
+.island__effect[data-kind='school']::after { animation-delay: -1.85s; }
+
+/* 관심 분야 — 천문대 곁 수정 주위를 도는 작은 별 */
+.island__effect[data-kind='interests']::before {
+  content: '';
+  left: 28.7%;
+  top: 28.3%;
+  width: 33%;
+  aspect-ratio: 1;
+  background:
+    radial-gradient(circle closest-side, var(--fx-light) 52%, transparent) 50% 0 / 26% 26% no-repeat,
+    radial-gradient(circle closest-side, var(--fx-light) 38%, transparent) 50% 100% / 20% 20% no-repeat;
+  transform: translate(-50%, -50%);
+  animation: island-orbit 4.2s linear -1.2s infinite;
+}
+
+/* 활동 — 야영지 근처에서 따뜻하게 올라오는 불티 */
+.island__effect[data-kind='activities']::before,
+.island__effect[data-kind='activities']::after {
+  content: '';
+  top: 47%;
+  left: 55.5%;
+  width: 7%;
+  aspect-ratio: 1;
+  background: radial-gradient(circle, var(--fx-warm) 39%, transparent 73%);
+  animation: island-ember 2.6s ease-out -.7s infinite;
+}
+
+.island__effect[data-kind='activities']::after { left: 59%; width: 5%; animation-delay: -1.95s; }
+
+/* 취미 — 나무 곁을 가로질러 떠가는 작은 이파리 두 장 */
+.island__effect[data-kind='hobbies']::before,
+.island__effect[data-kind='hobbies']::after {
+  content: '';
+  top: 21%;
+  left: 50%;
+  width: 6%;
+  height: 3.5%;
+  border-radius: 0 75%;
+  background: var(--fx-leaf);
+  animation: island-leaf 3.7s ease-in-out -1.2s infinite;
+}
+
+.island__effect[data-kind='hobbies']::after { top: 27%; left: 36%; animation-delay: -2.95s; }
+
+/* 미래 목표 — 등대 꼭대기에서 천천히 방향을 바꾸는 빛 */
+.island__effect[data-kind='future']::before {
+  content: '';
+  top: 12%;
+  left: 50%;
+  width: 62%;
+  height: 20%;
+  background: linear-gradient(90deg, var(--fx-light), transparent 90%);
+  clip-path: polygon(0 45%, 100% 0, 100% 100%, 0 55%);
+  mask-image: linear-gradient(transparent, #000 32% 68%, transparent);
+  transform: translateY(-50%) rotate(-23deg);
+  transform-origin: 0 50%;
+  opacity: .55;
+  animation: island-beam 3.8s ease-in-out -2s infinite alternate;
+}
+
+:root[data-theme='day'] .island__effect[data-kind='future']::before { --fx-light: #fff0ad; }
+
+@keyframes island-ring { to { opacity: 0; transform: scale(1.15); } }
+@keyframes island-window { from { opacity: .28; } to { opacity: 1; } }
+@keyframes island-clock {
+  0% { opacity: .66; transform: translate(-50%, -50%) scale(.55); }
+  84%, 100% { opacity: 0; transform: translate(-50%, -50%) scale(1.42); }
+}
+@keyframes island-orbit {
+  from { transform: translate(-50%, -50%) rotate(-18deg); }
+  to { transform: translate(-50%, -50%) rotate(342deg); }
+}
+@keyframes island-ember {
+  0%, 100% { opacity: 0; }
+  25% { opacity: 1; }
+  to { transform: translate(50%, -260%) scale(.45); }
+}
+@keyframes island-leaf {
+  0% { opacity: 0; transform: translate(-60%, 0) rotate(-35deg); }
+  32% { opacity: .94; }
+  to { opacity: 0; transform: translate(480%, 245%) rotate(110deg); }
+}
+@keyframes island-beam { to { transform: translateY(-50%) rotate(19deg); opacity: .95; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .island__effect { transition: none; }
+  .island.is-selected .island__ring::after,
+  .island__effect[data-kind]::before,
+  .island__effect[data-kind]::after { animation: none; }
+  .island__effect[data-kind='school']::after,
+  .island__effect[data-kind='activities']::after,
+  .island__effect[data-kind='hobbies']::after { display: none; }
+}

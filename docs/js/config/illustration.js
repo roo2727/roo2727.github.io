@@ -33,7 +33,7 @@
     },
     night: {
       type: 'image',
-      src: 'assets/illustration/night.jpg',
+      src: 'assets/illustration/night.jpg?v=retouch-1',
       poster: '',
       motion: 'none',
       fit: 'cover'
